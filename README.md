@@ -4,7 +4,7 @@ React + TypeScript portfolio showcasing two connected defensive-security project
 
 ## Project dashboards
 
-Open the [central project dashboard directory](https://sandhya-rani-portfolio.vercel.app/projects/) to access both project interfaces.
+Open the [SentinelOps hosted dashboard](https://sentinelops-git-vercel-supabase-sandhya-6e9f.vercel.app/) for the unified SentinelOps interface. The local-only development URL is not published as a separate portfolio destination.
 
 - [SentinelOps — hosted endpoint monitoring and SIEM lab](https://sentinelops-git-vercel-supabase-sandhya-6e9f.vercel.app/)
 - [SigmaForge — hosted detection-as-code workbench](https://sigma-forge-mu.vercel.app/)
