@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+<title id="title">3D-inspired illustrated SOC analyst workspace</title><desc id="desc">A stylized Indian woman cybersecurity analyst working at a laptop in a modern security operations office.</desc>
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9f0f8"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#07182e"/><stop offset="1" stop-color="#103d70"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#1c1721"/><stop offset=".55" stop-color="#342431"/><stop offset="1" stop-color="#100e16"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#f7c8a9"/><stop offset="1" stop-color="#d99070"/></linearGradient>
+ <linearGradient id="blazer" x2="1" y2="1"><stop stop-color="#292b36"/><stop offset=".5" stop-color="#11131b"/><stop offset="1" stop-color="#393b48"/></linearGradient>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#f7f8fb"/><stop offset="1" stop-color="#9ba8bb"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1100" height="760" fill="url(#wall)"/>
+<rect x="630" y="0" width="470" height="390" rx="10" fill="#dce8f3"/>
+<path d="M660 0v380M870 0v380M630 190h470" stroke="#fff" stroke-width="14"/>
+<rect x="690" y="45" width="375" height="300" rx="18" fill="url(#screen)" stroke="#b7c7d8" stroke-width="10"/>
+<path d="M730 120l42-25 38 18 43-35 39 29 42-20 40 34 52-20" fill="none" stroke="#1d9cff" stroke-width="5" filter="url(#glow)"/>
+<circle cx="770" cy="95" r="7" fill="#ff3348"/><circle cx="852" cy="78" r="7" fill="#ff3348"/><circle cx="932" cy="107" r="7" fill="#ff3348"/>
+<g fill="#f7fbff" font-family="Arial,sans-serif"><text x="720" y="72" font-size="18" font-weight="bold">SECURITY OPERATIONS</text><text x="720" y="170" font-size="14">THREAT MONITORING</text><text x="720" y="202" font-size="12" fill="#6dd5ff">IDENTITY • ENDPOINT • NETWORK</text></g>
+<g fill="#e50914"><rect x="720" y="230" width="90" height="42" rx="8" opacity=".9"/><rect x="825" y="230" width="90" height="42" rx="8" opacity=".55"/><rect x="930" y="230" width="100" height="42" rx="8" opacity=".35"/></g>
+<g fill="#fff" font-family="Arial,sans-serif" font-size="12"><text x="735" y="255">ALERTS</text><text x="840" y="255">EVENTS</text><text x="946" y="255">STATUS</text></g>
+<ellipse cx="520" cy="680" rx="460" ry="42" fill="#15253a" opacity=".14" filter="url(#shadow)"/>
+<!-- plant -->
+<path d="M110 560q-35-130-95-150 78-10 110 112-12-140 55-190 22 88-35 200 70-85 140-75-45 85-145 120z" fill="#5c9b70"/>
+<path d="M145 560q-5-140 20-230M145 560q-50-115-95-145M145 560q65-90 145-100" stroke="#3b7652" stroke-width="8" fill="none"/>
+<path d="M80 560h135l-20 145H100z" fill="#f7f7f8" stroke="#d5dbe2" stroke-width="5"/>
+<!-- hair silhouette -->
+<path d="M335 270q-25-170 125-215 165-47 230 90 45 90 0 245l-58 190-270-5-55-175z" fill="url(#hair)"/>
+<path d="M400 200q-30 180-100 270-35 45-20 130 65-55 100-125l65-205z" fill="#211a24"/>
+<!-- torso -->
+<path d="M315 690q5-170 80-235 75-58 195-30 115 35 150 265z" fill="url(#blazer)"/>
+<path d="M435 440l82 70 70-70 40 250H385z" fill="#090b12"/>
+<path d="M425 452l90 72-62 166H310q10-165 115-238z" fill="#292b36"/>
+<path d="M586 450l-70 74 72 166h160q-24-177-162-240z" fill="#171923"/>
+<!-- neck and face -->
+<path d="M470 365h115v105q-50 60-115 0z" fill="url(#skin)"/>
+<ellipse cx="532" cy="290" rx="124" ry="153" fill="url(#skin)"/>
+<path d="M412 283q-28-180 130-194 133-9 164 124-48-43-92-42-91 1-130 76-23 43-72 65z" fill="url(#hair)"/>
+<path d="M416 270q-25 80-20 155-52-44-45-125 7-98 57-145z" fill="#211a24"/>
+<path d="M633 245q48 45 30 140-8 56-44 85 18-90-8-163z" fill="#211a24"/>
+<!-- face features -->
+<path d="M466 290q30-20 56 0M560 290q30-20 56 0" fill="none" stroke="#402b2a" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="494" cy="312" rx="12" ry="15" fill="#28212a"/><ellipse cx="588" cy="312" rx="12" ry="15" fill="#28212a"/>
+<circle cx="498" cy="307" r="4" fill="#fff"/><circle cx="592" cy="307" r="4" fill="#fff"/>
+<path d="M540 316q-13 38 4 42" fill="none" stroke="#bd795f" stroke-width="5" stroke-linecap="round"/>
+<path d="M510 386q35 28 70-2" fill="none" stroke="#a94e53" stroke-width="7" stroke-linecap="round"/>
+<path d="M518 393q28 15 53-4" fill="#fff0e8"/>
+<circle cx="409" cy="340" r="17" fill="url(#skin)"/><circle cx="655" cy="340" r="17" fill="url(#skin)"/>
+<circle cx="409" cy="340" r="6" fill="#e8bb65"/><circle cx="655" cy="340" r="6" fill="#e8bb65"/>
+<!-- hands -->
+<path d="M615 575q75 15 145 65l65 20q22 9 12 27-8 13-30 5l-76-17q-84-20-150-51z" fill="url(#skin)"/>
+<path d="M365 585q100 2 175 42l70 40q22 13 8 29-12 12-32 0l-85-32q-90-25-145-29z" fill="url(#skin)"/>
+<!-- laptop -->
+<path d="M735 430l300 0 40 245H700z" fill="url(#metal)" stroke="#8997aa" stroke-width="7"/>
+<path d="M735 430l300 0 15 20H720z" fill="#e7ebf1"/>
+<path d="M825 676h250l25 23H790z" fill="#8794a7"/>
+<path d="M870 545l55-38 55 38-55 38z" fill="none" stroke="#596e8d" stroke-width="7"/>
+<path d="M925 507v76m-55-38h110" stroke="#596e8d" stroke-width="5"/>
+<!-- desk and mug -->
+<rect x="0" y="700" width="1100" height="60" fill="#f5f5f6"/><path d="M0 700h1100" stroke="#d6dce5" stroke-width="6"/>
+<rect x="200" y="620" width="112" height="80" rx="15" fill="#fff" stroke="#d8dde4" stroke-width="5"/><path d="M312 640q48-8 40 30-6 35-40 20" fill="none" stroke="#d8dde4" stroke-width="12"/>
+<path d="M237 645l18-12 18 12v27q-18 17-36 0z" fill="none" stroke="#e50914" stroke-width="5"/><path d="M255 648v13" stroke="#e50914" stroke-width="5"/>
+<rect x="390" y="680" width="180" height="9" rx="4" fill="#242832"/><rect x="400" y="668" width="160" height="7" rx="3" fill="#bbc3cf"/>
+</svg>
