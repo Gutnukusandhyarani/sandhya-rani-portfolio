@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink, X, Search, Menu, CheckCircle2, ChevronRight } from 'lucide-react';
 import { gsap } from '../lib/scroll';
+const AnimatedAnalystScene = lazy(() => import('./AnimatedAnalystScene'));
 import { profile, projects, skillCategories, experience, certifications, education, languages } from '../data/portfolio';
 import './editorial.css';
 
@@ -13,7 +14,7 @@ function ProjectArtwork({index}:{index:number}) {
     : <div className="ep-art ep-art--sigma" aria-hidden="true"><div className="ep-sigma-orbit"/><div className="ep-sigma-cube"><Network size={54}/></div><div className="ep-sigma-ring"/></div>;
 }
 
-function HeroVisual(){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><img className="ep-hero-photo" src="/hero-analyst.svg" alt="Animated 3D-inspired illustration of a cybersecurity analyst working at a laptop"/><div className="ep-floating-chip ep-chip-one"><span/> THREAT MONITORING</div><div className="ep-floating-chip ep-chip-two"><Shield size={14}/> EVIDENCE VERIFIED</div><span className="ep-photo-caption">ORIGINAL VECTOR CHARACTER - MOTION DESIGN</span></div>}
+function HeroVisual({progressRef}:{progressRef:React.MutableRefObject<number>}){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><Suspense fallback={<div className="ep-3d-loading">Building the 3D workspace...</div>}><AnimatedAnalystScene progressRef={progressRef}/></Suspense><div className="ep-floating-chip ep-chip-one"><span/> THREAT MONITORING</div><div className="ep-floating-chip ep-chip-two"><Shield size={14}/> EVIDENCE VERIFIED</div></div>}
 
 async function downloadResume(){
  const r=await fetch('/resume.pdf'); if(!r.ok) throw new Error('Resume file is unavailable.');
@@ -32,7 +33,7 @@ function ProjectDialog({project,onClose}:{project:(typeof projects)[number]|null
 }
 
 export default function EditorialPortfolio(){
- const hero=useRef<HTMLElement>(null),heroText=useRef<HTMLDivElement>(null),visual=useRef<HTMLDivElement>(null);
+ const hero=useRef<HTMLElement>(null),heroText=useRef<HTMLDivElement>(null),visual=useRef<HTMLDivElement>(null),heroProgress=useRef(0);
  const [selected,setSelected]=useState<(typeof projects)[number]|null>(null);
  const [skillQuery,setSkillQuery]=useState('');
 
@@ -42,10 +43,8 @@ export default function EditorialPortfolio(){
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce||window.matchMedia('(max-width: 640px)').matches||!hero.current||!heroText.current||!visual.current)return;
   const ctx=gsap.context(()=>{
-   gsap.timeline({scrollTrigger:{trigger:hero.current,start:'top top',end:'+=110%',scrub:.8,pin:true,anticipatePin:1}})
+   gsap.timeline({scrollTrigger:{trigger:hero.current,start:'top top',end:'+=125%',scrub:.8,pin:true,anticipatePin:1,onUpdate:self=>{heroProgress.current=self.progress;}}})
     .to(heroText.current,{opacity:0,y:-46,scale:.97,ease:'none'},0)
-    .to(visual.current,{scale:1.13,xPercent:-2,yPercent:2,ease:'none'},0)
-    .to('.ep-hero-photo',{scale:1.08,ease:'none'},0)
     .to('.ep-handnote',{opacity:0,y:-15,ease:'none'},0);
   },hero);return()=>ctx.revert();
  },[]);
@@ -55,7 +54,7 @@ export default function EditorialPortfolio(){
  },[]);
  return <div className="ep-site" id="top"><div className="ep-scroll-progress" style={{transform:'scaleX('+scrollProgress/100+')'}}/><Header/>
  <main>
-  <section className="ep-hero" ref={hero} aria-label="Introduction"><div className="ep-hero-copy" ref={heroText}><p className="ep-kicker">CYBERSECURITY / SECURITY OPERATIONS <span/></p><h1>Investigate.<br/>Understand.<br/><em>Secure.</em></h1><p className="ep-name">{profile.name}</p><p className="ep-role">SOC Analyst <i/><MapPin size={15}/>{profile.location}</p><p className="ep-availability">{profile.availability}</p><a className="ep-scroll" href="#about"><span className="ep-scroll-icon"><ArrowDown size={15}/></span> SCROLL TO EXPLORE</a><p className="ep-handnote">Evidence before<br/>assumptions.</p></div><div className="ep-hero-art-wrap" ref={visual}><HeroVisual/></div><div className="ep-hero-index">CYBERSECURITY &amp; SOC ANALYST <span>01 - 06</span></div></section>
+  <section className="ep-hero" ref={hero} aria-label="Introduction"><div className="ep-hero-copy" ref={heroText}><p className="ep-kicker">CYBERSECURITY / SECURITY OPERATIONS <span/></p><h1>Investigate.<br/>Understand.<br/><em>Secure.</em></h1><p className="ep-name">{profile.name}</p><p className="ep-role">SOC Analyst <i/><MapPin size={15}/>{profile.location}</p><p className="ep-availability">{profile.availability}</p><a className="ep-scroll" href="#about"><span className="ep-scroll-icon"><ArrowDown size={15}/></span> SCROLL TO EXPLORE</a><p className="ep-handnote">Evidence before<br/>assumptions.</p></div><div className="ep-hero-art-wrap" ref={visual}><HeroVisual progressRef={heroProgress}/></div><div className="ep-hero-index">CYBERSECURITY &amp; SOC ANALYST <span>01 - 06</span></div></section>
 
   <section className="ep-overview-grid"><article className="ep-overview-about" id="about"><p className="ep-section-no">01. <span/></p><h2>Security is a process<br/>of asking <em>better</em><br/>questions.</h2><p>{profile.summary}</p><a className="ep-text-link" href="#experience">Explore my journey <ArrowUpRight size={15}/></a><div className="ep-about-art"><div className="ep-about-monogram">SRG<span>.</span></div><div className="ep-about-red-block"/></div></article>
   <section className="ep-overview-work" id="work"><div className="ep-overview-heading"><p>SELECTED WORK <span/></p><a href="#all-projects">View all projects <ArrowUpRight size={14}/></a></div><div className="ep-mini-projects">{projects.map((p,i)=><article className="ep-mini-project" key={p.id}><button className="ep-art-button" onClick={()=>setSelected(p)} aria-label={'View '+p.title+' details'}><ProjectArtwork index={i}/></button><h3>{p.title}</h3><p>{p.kind}</p><button className="ep-mini-arrow" onClick={()=>setSelected(p)} aria-label={'View '+p.title+' details'}><ArrowUpRight size={18}/></button></article>)}</div></section>
