@@ -14,7 +14,7 @@ function ProjectArtwork({index}:{index:number}) {
     : <div className="ep-art ep-art--sigma" aria-hidden="true"><div className="ep-sigma-orbit"/><div className="ep-sigma-cube"><Network size={54}/></div><div className="ep-sigma-ring"/></div>;
 }
 
-function HeroVisual({progressRef,theme}:{progressRef:React.MutableRefObject<number>;theme:'light'|'dark'}){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><Suspense fallback={<div className="ep-3d-loading">Preparing the 3D workspace...</div>}><AnimatedAnalystScene progressRef={progressRef} theme={theme}/></Suspense><div className="ep-floating-chip ep-chip-one"><span/> THREAT MONITORING</div><div className="ep-floating-chip ep-chip-two"><Shield size={14}/> EVIDENCE VERIFIED</div></div>}
+function HeroVisual({progressRef,theme}:{progressRef:React.MutableRefObject<number>;theme:'light'|'dark'}){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><Suspense fallback={<div className="ep-3d-loading">Preparing the motion sequence...</div>}><AnimatedAnalystScene progressRef={progressRef} theme={theme}/></Suspense><div className="ep-scene-caption"><span/> CYBERSECURITY / SIGNAL ENVIRONMENT</div></div>}
 
 
 type ThemeMode = 'auto' | 'light' | 'dark';
@@ -106,7 +106,7 @@ export default function EditorialPortfolio(){
  const [scrollProgress,setScrollProgress]=useState(0);
  useEffect(()=>{const timer=window.setInterval(()=>setClock(new Date()),60000);return()=>window.clearInterval(timer);},[]);
  useEffect(()=>{try{window.localStorage.setItem('srg-theme-mode',themeMode);}catch{}},[themeMode]);
- useEffect(()=>{document.documentElement.style.colorScheme=effectiveTheme;document.documentElement.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';document.body.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';},[effectiveTheme]);
+ useEffect(()=>{document.documentElement.dataset.theme=effectiveTheme;document.documentElement.style.colorScheme=effectiveTheme;document.documentElement.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';document.body.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';},[effectiveTheme]);
  useEffect(()=>{if(themeMode!=='auto'||!navigator.permissions)return;navigator.permissions.query({name:'geolocation' as PermissionName}).then(permission=>{if(permission.state==='granted')requestLocation(setSolarPoint,setThemeStatus);}).catch(()=>{});},[themeMode]);
  const filteredSkills=useMemo(()=>skillCategories.map(g=>({...g,skills:g.skills.filter(s=>(g.title+' '+g.blurb+' '+s).toLowerCase().includes(skillQuery.toLowerCase()))})).filter(g=>g.skills.length),[skillQuery]);
  useEffect(()=>{
