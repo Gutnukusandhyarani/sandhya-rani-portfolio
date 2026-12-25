@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink, X, Search, Menu, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink, X, Search, Menu, CheckCircle2, ChevronRight, Sun, Moon, SunMoon, LocateFixed } from 'lucide-react';
 import { gsap } from '../lib/scroll';
 const AnimatedAnalystScene = lazy(() => import('./AnimatedAnalystScene'));
 import { profile, projects, skillCategories, experience, certifications, education, languages } from '../data/portfolio';
@@ -14,16 +14,78 @@ function ProjectArtwork({index}:{index:number}) {
     : <div className="ep-art ep-art--sigma" aria-hidden="true"><div className="ep-sigma-orbit"/><div className="ep-sigma-cube"><Network size={54}/></div><div className="ep-sigma-ring"/></div>;
 }
 
-function HeroVisual({progressRef}:{progressRef:React.MutableRefObject<number>}){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><Suspense fallback={<div className="ep-3d-loading">Building the 3D workspace...</div>}><AnimatedAnalystScene progressRef={progressRef}/></Suspense><div className="ep-floating-chip ep-chip-one"><span/> THREAT MONITORING</div><div className="ep-floating-chip ep-chip-two"><Shield size={14}/> EVIDENCE VERIFIED</div></div>}
+function HeroVisual({progressRef,theme}:{progressRef:React.MutableRefObject<number>;theme:'light'|'dark'}){return <div className="ep-hero-visual"><div className="ep-hero-glow"/><Suspense fallback={<div className="ep-3d-loading">Preparing the 3D workspace...</div>}><AnimatedAnalystScene progressRef={progressRef} theme={theme}/></Suspense><div className="ep-floating-chip ep-chip-one"><span/> THREAT MONITORING</div><div className="ep-floating-chip ep-chip-two"><Shield size={14}/> EVIDENCE VERIFIED</div></div>}
+
+
+type ThemeMode = 'auto' | 'light' | 'dark';
+type SolarPoint = { latitude:number; longitude:number };
+function solarEvent(date:Date, latitude:number, longitude:number, sunrise:boolean):Date|null {
+ const rad=Math.PI/180;
+ const day=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(date.getFullYear(),0,0))/86400000);
+ const lngHour=longitude/15;
+ const t=day+((sunrise?6:18)-lngHour)/24;
+ const mean=(.9856*t)-3.289;
+ const trueLon=((mean+1.916*Math.sin(mean*rad)+.020*Math.sin(2*mean*rad)+282.634)%360+360)%360;
+ let rightAsc=Math.atan(.91764*Math.tan(trueLon*rad))/rad;
+ rightAsc=((rightAsc%360)+360)%360;
+ rightAsc+=(Math.floor(trueLon/90)*90)-(Math.floor(rightAsc/90)*90);
+ rightAsc/=15;
+ const sinDec=.39782*Math.sin(trueLon*rad);
+ const cosDec=Math.cos(Math.asin(sinDec));
+ const cosHour=(Math.cos(90.833*rad)-sinDec*Math.sin(latitude*rad))/(cosDec*Math.cos(latitude*rad));
+ if(cosHour>1||cosHour< -1)return null;
+ const hourAngle=(sunrise?360-Math.acos(cosHour)/rad:Math.acos(cosHour)/rad)/15;
+ const localMean=hourAngle+rightAsc-(.06571*t)-6.622;
+ const utcHour=((localMean-lngHour)%24+24)%24;
+ let event=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())+utcHour*3600000);
+ const wanted=date.getFullYear()+'-'+date.getMonth()+'-'+date.getDate();
+ for(let i=0;i<2;i++){
+  const key=event.getFullYear()+'-'+event.getMonth()+'-'+event.getDate();
+  if(key===wanted)break;
+  const eventDay=new Date(event.getFullYear(),event.getMonth(),event.getDate()).getTime();
+  const wantedDay=new Date(date.getFullYear(),date.getMonth(),date.getDate()).getTime();
+  event=new Date(event.getTime()+(eventDay<wantedDay?86400000:-86400000));
+ }
+ return event;
+}
+function isNightTime(date:Date, point:SolarPoint|null):boolean {
+ if(point){
+  const rise=solarEvent(date,point.latitude,point.longitude,true);
+  const set=solarEvent(date,point.latitude,point.longitude,false);
+  if(rise&&set)return date<rise||date>=set;
+ }
+ const h=date.getHours()+date.getMinutes()/60;
+ return h<6.5||h>=18.5;
+}
+function requestLocation(setPoint:(value:SolarPoint)=>void,setStatus:(value:string)=>void){
+ if(!navigator.geolocation){setStatus('Location is unavailable; using local time.');return;}
+ setStatus('Checking daylight at your location...');
+ navigator.geolocation.getCurrentPosition(
+  pos=>{setPoint({latitude:pos.coords.latitude,longitude:pos.coords.longitude});setStatus('Auto theme follows local sunrise and sunset.');},
+  ()=>setStatus('Location not shared; using local time.'),
+  {enableHighAccuracy:false,maximumAge:3600000,timeout:9000}
+ );
+}
+function ThemeControls({mode,onMode,hasLocation,onLocation,status}:{mode:ThemeMode;onMode:(v:ThemeMode)=>void;hasLocation:boolean;onLocation:()=>void;status:string}){
+ return <div className="ep-theme-wrap">
+  <div className="ep-theme-controls" role="group" aria-label="Appearance mode">
+   <button className={mode==='auto'?'is-active':''} aria-pressed={mode==='auto'} onClick={()=>onMode('auto')} title="Automatically follow local daylight"><SunMoon size={14}/><span>Auto</span></button>
+   <button className={mode==='light'?'is-active':''} aria-pressed={mode==='light'} onClick={()=>onMode('light')} title="Use light appearance"><Sun size={14}/><span>Light</span></button>
+   <button className={mode==='dark'?'is-active':''} aria-pressed={mode==='dark'} onClick={()=>onMode('dark')} title="Use dark appearance"><Moon size={14}/><span>Dark</span></button>
+  </div>
+  <button className={hasLocation?'ep-daylight-button is-enabled':'ep-daylight-button'} onClick={onLocation} aria-label="Use this device location for sunrise and sunset theme changes" title={status}><LocateFixed size={15}/></button>
+  <span className="ep-theme-status" aria-live="polite">{mode==='auto'?(hasLocation?'Daylight sync':'Local time'):mode==='light'?'Light mode':'Dark mode'}</span>
+ </div>;
+}
 
 async function downloadResume(){
  const r=await fetch('/resume.pdf'); if(!r.ok) throw new Error('Resume file is unavailable.');
  const blob=await r.blob(); const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='Sandhya-Rani-Guntuku-Resume.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 
-function Header(){
+function Header({themeProps}:{themeProps:{mode:ThemeMode;onMode:(v:ThemeMode)=>void;hasLocation:boolean;onLocation:()=>void;status:string}}){
  const [open,setOpen]=useState(false);
- return <header className="ep-header"><a className="ep-brand" href="#top" aria-label="Back to top">SRG<span>.</span></a><nav className={open?'ep-nav-open':''} aria-label="Main navigation">{nav.map(n=><a key={n.id} href={'#'+n.id} onClick={()=>setOpen(false)}>{n.label}</a>)}</nav><div className="ep-header-actions"><button className="ep-resume" onClick={()=>void downloadResume()}><Download size={15}/> Resume</button><button className="ep-menu-toggle" aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?<X size={20}/>:<Menu size={20}/>}</button></div></header>;
+ return <header className="ep-header"><a className="ep-brand" href="#top" aria-label="Back to top">SRG<span>.</span></a><nav className={open?'ep-nav-open':''} aria-label="Main navigation">{nav.map(n=><a key={n.id} href={'#'+n.id} onClick={()=>setOpen(false)}>{n.label}</a>)}</nav><ThemeControls {...themeProps}/><div className="ep-header-actions"><button className="ep-resume" onClick={()=>void downloadResume()}><Download size={15}/> Resume</button><button className="ep-menu-toggle" aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?<X size={20}/>:<Menu size={20}/>}</button></div></header>;
 }
 
 function ProjectDialog({project,onClose}:{project:(typeof projects)[number]|null;onClose:()=>void}){
@@ -36,8 +98,16 @@ export default function EditorialPortfolio(){
  const hero=useRef<HTMLElement>(null),heroText=useRef<HTMLDivElement>(null),visual=useRef<HTMLDivElement>(null),heroProgress=useRef(0);
  const [selected,setSelected]=useState<(typeof projects)[number]|null>(null);
  const [skillQuery,setSkillQuery]=useState('');
-
+ const [themeMode,setThemeMode]=useState<ThemeMode>(()=>{try{const saved=window.localStorage.getItem('srg-theme-mode');return saved==='light'||saved==='dark'||saved==='auto'?saved:'auto';}catch{return 'auto';}});
+ const [clock,setClock]=useState(()=>new Date());
+ const [solarPoint,setSolarPoint]=useState<SolarPoint|null>(null);
+ const [themeStatus,setThemeStatus]=useState('Using device local time. Select the location icon to sync sunrise and sunset.');
+ const effectiveTheme: 'light'|'dark'=themeMode==='auto'?(isNightTime(clock,solarPoint)?'dark':'light'):themeMode;
  const [scrollProgress,setScrollProgress]=useState(0);
+ useEffect(()=>{const timer=window.setInterval(()=>setClock(new Date()),60000);return()=>window.clearInterval(timer);},[]);
+ useEffect(()=>{try{window.localStorage.setItem('srg-theme-mode',themeMode);}catch{}},[themeMode]);
+ useEffect(()=>{document.documentElement.style.colorScheme=effectiveTheme;document.documentElement.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';document.body.style.background=effectiveTheme==='dark'?'#111820':'#fbfaf8';},[effectiveTheme]);
+ useEffect(()=>{if(themeMode!=='auto'||!navigator.permissions)return;navigator.permissions.query({name:'geolocation' as PermissionName}).then(permission=>{if(permission.state==='granted')requestLocation(setSolarPoint,setThemeStatus);}).catch(()=>{});},[themeMode]);
  const filteredSkills=useMemo(()=>skillCategories.map(g=>({...g,skills:g.skills.filter(s=>(g.title+' '+g.blurb+' '+s).toLowerCase().includes(skillQuery.toLowerCase()))})).filter(g=>g.skills.length),[skillQuery]);
  useEffect(()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,9 +122,9 @@ export default function EditorialPortfolio(){
   const onScroll=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setScrollProgress(max>0?window.scrollY/max*100:0);};
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>window.removeEventListener('scroll',onScroll);
  },[]);
- return <div className="ep-site" id="top"><div className="ep-scroll-progress" style={{transform:'scaleX('+scrollProgress/100+')'}}/><Header/>
+ return <div className="ep-site" id="top" data-theme={effectiveTheme}><div className="ep-scroll-progress" style={{transform:'scaleX('+scrollProgress/100+')'}}/><Header themeProps={{mode:themeMode,onMode:setThemeMode,hasLocation:!!solarPoint,onLocation:()=>requestLocation(setSolarPoint,setThemeStatus),status:themeStatus}}/>
  <main>
-  <section className="ep-hero" ref={hero} aria-label="Introduction"><div className="ep-hero-copy" ref={heroText}><p className="ep-kicker">CYBERSECURITY / SECURITY OPERATIONS <span/></p><h1>Investigate.<br/>Understand.<br/><em>Secure.</em></h1><p className="ep-name">{profile.name}</p><p className="ep-role">SOC Analyst <i/><MapPin size={15}/>{profile.location}</p><p className="ep-availability">{profile.availability}</p><a className="ep-scroll" href="#about"><span className="ep-scroll-icon"><ArrowDown size={15}/></span> SCROLL TO EXPLORE</a><p className="ep-handnote">Evidence before<br/>assumptions.</p></div><div className="ep-hero-art-wrap" ref={visual}><HeroVisual progressRef={heroProgress}/></div><div className="ep-hero-index">CYBERSECURITY &amp; SOC ANALYST <span>01 - 06</span></div></section>
+  <section className="ep-hero" ref={hero} aria-label="Introduction"><div className="ep-hero-copy" ref={heroText}><p className="ep-kicker">CYBERSECURITY / SECURITY OPERATIONS <span/></p><h1>Investigate.<br/>Understand.<br/><em>Secure.</em></h1><p className="ep-name">{profile.name}</p><p className="ep-role">SOC Analyst <i/><MapPin size={15}/>{profile.location}</p><p className="ep-availability">{profile.availability}</p><a className="ep-scroll" href="#about"><span className="ep-scroll-icon"><ArrowDown size={15}/></span> SCROLL TO EXPLORE</a><p className="ep-handnote">Evidence before<br/>assumptions.</p></div><div className="ep-hero-art-wrap" ref={visual}><HeroVisual progressRef={heroProgress} theme={effectiveTheme}/></div><div className="ep-hero-index">CYBERSECURITY &amp; SOC ANALYST <span>01 - 06</span></div></section>
 
   <section className="ep-overview-grid"><article className="ep-overview-about" id="about"><p className="ep-section-no">01. <span/></p><h2>Security is a process<br/>of asking <em>better</em><br/>questions.</h2><p>{profile.summary}</p><a className="ep-text-link" href="#experience">Explore my journey <ArrowUpRight size={15}/></a><div className="ep-about-art"><div className="ep-about-monogram">SRG<span>.</span></div><div className="ep-about-red-block"/></div></article>
   <section className="ep-overview-work" id="work"><div className="ep-overview-heading"><p>SELECTED WORK <span/></p><a href="#all-projects">View all projects <ArrowUpRight size={14}/></a></div><div className="ep-mini-projects">{projects.map((p,i)=><article className="ep-mini-project" key={p.id}><button className="ep-art-button" onClick={()=>setSelected(p)} aria-label={'View '+p.title+' details'}><ProjectArtwork index={i}/></button><h3>{p.title}</h3><p>{p.kind}</p><button className="ep-mini-arrow" onClick={()=>setSelected(p)} aria-label={'View '+p.title+' details'}><ArrowUpRight size={18}/></button></article>)}</div></section>
