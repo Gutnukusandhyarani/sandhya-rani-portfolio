@@ -2,6 +2,8 @@
 
 React + TypeScript portfolio showcasing two connected defensive-security projects: SentinelOps and SigmaForge.
 
+**Live portfolio:** [Sandhya Rani Guntuku](https://sandhya-rani-portfolio.vercel.app/) · [Selected work](https://sandhya-rani-portfolio.vercel.app/#all-projects)
+
 ## Project dashboards
 
 Open the [SentinelOps hosted dashboard](https://sentinelops-git-vercel-supabase-sandhya-6e9f.vercel.app/) for the unified SentinelOps interface. The local-only development URL is not published as a separate portfolio destination.
