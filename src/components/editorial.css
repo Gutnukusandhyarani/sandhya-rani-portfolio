@@ -99,5 +99,3 @@ body{margin:0;background:var(--ep-paper);color:var(--ep-ink);font-family:'DM San
 }
 @media(max-width:640px){.ep-header .ep-resume{display:none}.ep-header-actions{margin-left:auto}.ep-menu-toggle{display:grid;place-items:center}}
 @media(max-width:640px){.ep-menu-toggle{position:absolute;right:14px;top:11px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #eee;border-radius:50%;background:#fff;color:#111;z-index:90}.ep-header-actions{position:static}}
-
-[executed on device: NVR (b4778035-6c6b-4d48-910f-9457101bc2df)]
