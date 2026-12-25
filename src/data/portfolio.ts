@@ -31,7 +31,7 @@ export type Metric = { value: string; label: string };
 export type Project = {
   id: string; index: string; title: string; year: string; kind: string; summary: string;
   stack: string[]; contribution: string[]; features: string[]; metrics: Metric[];
-  github?: string; live?: string; dashboardUrl?: string; motif: 'scan' | 'flow' | 'tenants';
+  github?: string; live?: string; dashboardUrl?: string; dashboardPort?: string; dashboardDescription?: string; localDashboard?: string; runCommand?: string; collectorCommand?: string; motif: 'scan' | 'flow' | 'tenants';
 };
 export const projects: Project[] = [
   {
@@ -76,3 +76,29 @@ export const certifications = [
 ];
 export const education = { degree:'B.Tech, Electronics and Communication Engineering', institution:'Gokaraju Ranga Raju Institute of Engineering and Technology', year:'2023', result:'88%' };
 export const languages = ['English','Hindi','Telugu'];
+
+export const stats = [
+  { value: 12, decimals: 0, suffix: '/12', label: 'SentinelOps unit tests passed' },
+  { value: 11, decimals: 0, suffix: '/11', label: 'SigmaForge unit tests passed' },
+  { value: 6, decimals: 0, suffix: '/6', label: 'SigmaForge rules validated' },
+  { value: 8, decimals: 0, suffix: '/8', label: 'Regression cases validated' },
+];
+export const workflow = [
+  { index:'01', title:'Monitor and triage', detail:'Review alerts and correlate network, identity and cloud events.', tool:'SOC operations' },
+  { index:'02', title:'Investigate and escalate', detail:'Validate indicators, map findings to MITRE ATT&CK and preserve evidence.', tool:'Threat detection' },
+  { index:'03', title:'Coordinate remediation', detail:'Track vulnerability fixes, validate remediation and maintain incident records.', tool:'Response support' },
+  { index:'04', title:'Report and improve', detail:'Use operational reporting and feedback to improve detections and dashboards.', tool:'Risk reporting' },
+];
+export const focusAreas = [
+  { title:'Security operations', detail:'24/7 monitoring, SIEM alert triage, log analysis and incident escalation.' },
+  { title:'Vulnerability management', detail:'Risk prioritization, remediation coordination, fix validation and SLA follow-ups.' },
+  { title:'GRC and audit support', detail:'Control evidence, security questionnaires, risk assessments and audit support.' },
+];
+export const navItems = [
+  { id:'home', label:'Home' }, { id:'about', label:'About' }, { id:'expertise', label:'Expertise' },
+  { id:'projects', label:'Projects' }, { id:'experience', label:'Experience' }, { id:'contact', label:'Contact' },
+];
+export function projectsUsing(skill:string): string[] {
+  const target=skill.toLowerCase();
+  return projects.filter(p=>p.stack.some(s=>s.toLowerCase()===target)).map(p=>p.title);
+}
