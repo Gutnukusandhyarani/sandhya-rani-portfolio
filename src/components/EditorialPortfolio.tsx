@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink } from 'lucide-react';
 import { gsap } from '../lib/scroll';
 import { profile, projects, skillCategories, experience, certifications, education, languages } from '../data/portfolio';
 import './editorial.css';
@@ -106,7 +106,7 @@ export default function EditorialPortfolio() {
 
       <section className="ep-experience" id="experience">
         <div className="ep-experience-intro"><p className="ep-section-no">04. <span/></p><h2>Professional<br/><em>experience.</em></h2><p className="ep-section-aside">Security operations, technical support and trust-and-safety experience, in résumé order.</p><p className="ep-availability-note">{profile.availability}</p></div>
-        <div className="ep-timeline">{experience.map((item,i)=><article key={item.company+item.role}><div className="ep-timeline-index">0{i+1}</div><div className="ep-timeline-main"><p className="ep-company">{item.company} <span>{item.tag}</span></p><h3>{item.role}</h3><p className="ep-period">{item.period}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></article>)}</div>
+        <div className="ep-timeline">{experience.map((item)=><article key={item.company+item.role}><div className="ep-timeline-index">0{i+1}</div><div className="ep-timeline-main"><p className="ep-company">{item.company} <span>{item.tag}</span></p><h3>{item.role}</h3><p className="ep-period">{item.period}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></article>)}</div>
       </section>
 
       <section className="ep-credentials">
