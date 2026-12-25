@@ -1,7 +1,7 @@
 import { useEffect, useRef, type MutableRefObject } from 'react';
 import * as THREE from 'three';
 
-type Props = { progressRef: MutableRefObject<number> };
+type Props = { progressRef: MutableRefObject<number>; theme:'light'|'dark' };
 
 const mat = (color: THREE.ColorRepresentation, roughness = 0.72, metalness = 0) =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -80,13 +80,14 @@ function makeLaptopTexture() {
   const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 
-function createScene(scene: THREE.Scene) {
-  const white=mat('#f7f8fa'), wall=mat('#e9eff5');
-  const black=mat('#171922',.48), jacket=mat('#171923',.5), lapel=mat('#2a2d39',.5);
-  const skin=mat('#d99676',.75), skinLight=mat('#efb18e',.68), hair=mat('#211a25',.42);
-  const hairHi=mat('#3b2a39',.4), gold=mat('#d8b46c',.3,.65), red=mat('#e50914',.4);
-  const deskMat=mat('#f8f8f7',.4), silver=mat('#aeb8c5',.28,.6), keyMat=mat('#414854',.5);
-  const green=mat('#5a946d',.85);
+function createScene(scene: THREE.Scene, theme:'light'|'dark') {
+  const dark=theme==='dark';
+  const white=mat(dark?'#252d37':'#f7f8fa',.82), wall=mat(dark?'#1a2430':'#e9eff5',.88);
+  const black=mat(dark?'#0d1219':'#171922',.88), jacket=mat(dark?'#202936':'#252a34',.86), lapel=mat(dark?'#35404d':'#3a414c',.84);
+  const skin=mat('#c98d71',.9), skinLight=mat('#e0aa8d',.88), hair=mat('#211e24',.78);
+  const hairHi=mat('#38333b',.76), gold=mat('#bba278',.48,.35), red=mat(dark?'#eb777d':'#ae3340',.62);
+  const deskMat=mat(dark?'#222d38':'#f1f0ec',.78), silver=mat(dark?'#606e7c':'#aeb8c5',.42,.28), keyMat=mat(dark?'#303b47':'#414854',.78);
+  const green=mat(dark?'#405b4d':'#5a946d',.9);
   const root = new THREE.Group(); scene.add(root);
 
   // Bright studio office and window wall.
@@ -147,7 +148,7 @@ function createScene(scene: THREE.Scene) {
   // Neck.
   addMesh(person,new THREE.CylinderGeometry(.19,.22,.42,32),skin,[0,2.12,.03]);
   // Head pivot, jaw and face.
-  const head=new THREE.Group();head.position.set(0,2.42,.08);person.add(head);
+  const head=new THREE.Group();head.position.set(0,2.42,.08);head.scale.set(.64,.68,.68);person.add(head);
   ball(head,.7,skinLight,[0,.38,.08],[.79,.96,.69]);
   // Ears and earrings.
   for(const side of [-1,1]){
@@ -155,33 +156,33 @@ function createScene(scene: THREE.Scene) {
     ball(head,.065,gold,[side*.78,.12,.2],[.72,.72,.5]);
   }
   // Voluminous hair cap, long back and ponytail.
-  ball(head,.76,hair,[0,.90,-.11],[1.02,.78,.86]);
-  ball(head,.38,hair,[-.68,.2,-.22],[.75,1.55,.48]);
+  ball(head,.54,hair,[0,.86,-.14],[.96,.60,.80]);
+  ball(head,.29,hair,[-.68,.2,-.22],[.72,1.45,.44]);
   // Swept fringe stays above the eyes; long side locks frame the cheeks instead of crossing the face.
   const bangShape=new THREE.Shape();
   bangShape.moveTo(-.66,1.02);bangShape.bezierCurveTo(-.64,1.55,-.12,1.67,.34,1.42);
   bangShape.bezierCurveTo(.55,1.30,.63,1.08,.56,.88);bangShape.bezierCurveTo(.30,1.15,.04,1.25,-.19,1.17);
   bangShape.bezierCurveTo(-.39,1.12,-.52,1.00,-.66,1.02);
   addMesh(head,new THREE.ShapeGeometry(bangShape,36),hair,[0,0,.66]);
-  curve(head,[new THREE.Vector3(.61,.82,.28),new THREE.Vector3(.71,.48,.35),new THREE.Vector3(.68,.08,.22),new THREE.Vector3(.55,-.18,.04)],.10,hair);
-  curve(head,[new THREE.Vector3(-.62,.72,.26),new THREE.Vector3(-.76,.34,.28),new THREE.Vector3(-.72,-.12,.12)],.09,hairHi);
+  curve(head,[new THREE.Vector3(.61,.82,.28),new THREE.Vector3(.71,.48,.35),new THREE.Vector3(.68,.08,.22),new THREE.Vector3(.55,-.18,.04)],.065,hair);
+  curve(head,[new THREE.Vector3(-.62,.72,.26),new THREE.Vector3(-.76,.34,.28),new THREE.Vector3(-.72,-.12,.12)],.06,hairHi);
   // Face eyes: large animated pupils and lids.
   const eyeGroups: THREE.Group[]=[];const lids: THREE.Mesh[]=[];
   for(const side of [-1,1]){
-    const eye=new THREE.Group();eye.position.set(side*.265,.43,.62);head.add(eye);eyeGroups.push(eye);
-    ball(eye,.145,white,[0,0,0],[1,.82,.4]);
-    ball(eye,.076,mat('#6a4130'),[.025,-.005,.052],[1,1,.45]);
-    ball(eye,.043,mat('#14151a'),[.032,-.008,.082],[1,1,.35]);
-    ball(eye,.018,white,[.048,.03,.1],[1,1,.4]);
-    const lid=ball(eye,.15,skinLight,[0,.145,.07],[1,.22,.38]);lids.push(lid);
+    const eye=new THREE.Group();eye.position.set(side*.265,.43,.62);eye.scale.setScalar(.68);head.add(eye);eyeGroups.push(eye);
+    ball(eye,.125,white,[0,0,0],[1,.78,.4]);
+    ball(eye,.064,mat('#6a4130',.88),[.025,-.005,.052],[1,1,.45]);
+    ball(eye,.036,mat('#14151a',.82),[.032,-.008,.082],[1,1,.35]);
+    ball(eye,.014,white,[.048,.03,.1],[1,1,.4]);
+    const lid=ball(eye,.13,skinLight,[0,.13,.07],[1,.22,.38]);lids.push(lid);
     curve(eye,[new THREE.Vector3(-.16,.13,.035),new THREE.Vector3(0,.18,.06),new THREE.Vector3(.15,.12,.035)],.025,hair);
     curve(eye,[new THREE.Vector3(-.15,-.14,.02),new THREE.Vector3(0,-.18,.05),new THREE.Vector3(.15,-.13,.02)],.012,skin);
   }
-  ball(head,.1,skin,[0,.18,.7],[.63,.82,.5]);
+  ball(head,.05,skin,[0,.18,.7],[.55,.68,.48]);
   curve(head,[new THREE.Vector3(-.18,-.02,.69),new THREE.Vector3(0,-.1,.74),new THREE.Vector3(.18,-.02,.69)],.027,mat('#a85d5d'));
-  ball(head,.1,mat('#f6d5c4'),[0,-.18,.69],[.26,.07,.08]);
+  ball(head,.06,mat('#b96f69',.92),[0,-.18,.69],[.25,.045,.055]);
   // Hair bun and ponytail detail.
-  ball(head,.45,hair,[-.58,.56,-.27],[.85,1.2,.8]);
+  ball(head,.26,hair,[-.58,.48,-.30],[.78,1.04,.70]);
   for(let i=0;i<5;i++){
     curve(head,[new THREE.Vector3(-.45-i*.05,.75,-.4),new THREE.Vector3(-.78-i*.06,.25,-.5),new THREE.Vector3(-.64-i*.03,-.28,-.4)],.035,i%2?hairHi:hair);
   }
@@ -191,19 +192,19 @@ function createScene(scene: THREE.Scene) {
   const makeArm=(sx:number,ex:number,wx:number)=>{
     const arm=new THREE.Group();person.add(arm);arms.push(arm);
     const shoulder=new THREE.Vector3(sx,1.86,.18),elbow=new THREE.Vector3(ex,1.42,.74),wrist=new THREE.Vector3(wx,1.02,1.14);
-    bone(arm,shoulder,elbow,.19,jacket);
-    ball(arm,.19,jacket,[sx,1.86,.18],[1,1,1]);
-    ball(arm,.145,skin,elbow.toArray() as [number,number,number],[1,1,1]);
-    bone(arm,elbow,wrist,.135,skin);
+    bone(arm,shoulder,elbow,.16,jacket);
+    ball(arm,.16,jacket,[sx,1.86,.18],[1,1,1]);
+    ball(arm,.12,skin,elbow.toArray() as [number,number,number],[1,1,1]);
+    bone(arm,elbow,wrist,.105,skin);
     const hand=new THREE.Group();hand.position.copy(wrist);arm.add(hand);hands.push(hand);
-    ball(hand,.17,skinLight,[0,0,.02],[1.25,.52,.65]);
+    ball(hand,.12,skinLight,[0,0,.02],[1.14,.48,.60]);
     for(let f=0;f<4;f++){
-      const finger=addMesh(hand,new THREE.CapsuleGeometry(.045,.18,6,10),skinLight,[.1+(f-1.5)*.075,-.055,.16],[1,1,1]);
-      finger.rotation.x=-.7;finger.rotation.z=(f-1.5)*.08;typingFingers.push(finger);
+      const finger=addMesh(hand,new THREE.CapsuleGeometry(.027,.14,6,10),skinLight,[.1+(f-1.5)*.075,-.055,.16],[1,1,1]);
+      finger.rotation.x=-.64;finger.rotation.z=(f-1.5)*.075;typingFingers.push(finger);
     }
     return arm;
   };
-  makeArm(-.30,.35,1.0);makeArm(.42,.90,1.55);
+  makeArm(-.46,.25,.96);makeArm(.48,.88,1.46);
 
   // Laptop with illuminated screen, keyboard and trackpad.
   const laptop=new THREE.Group();laptop.position.set(1.0,.84,.48);laptop.rotation.y=-.26;root.add(laptop);
@@ -227,24 +228,24 @@ function createScene(scene: THREE.Scene) {
   return {root,person,breathing,head,eyeGroups,lids,arms,hands,typingFingers,leaves,pulse,screen,screenScan,laptop,lid,particles,monitor};
 }
 
-export default function AnimatedAnalystScene({progressRef}:Props) {
+export default function AnimatedAnalystScene({progressRef,theme}:Props) {
   const host=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const node=host.current;if(!node)return;
-    const scene=new THREE.Scene();scene.background=new THREE.Color('#edf2f7');
+    const scene=new THREE.Scene();const dark=theme==='dark';scene.background=new THREE.Color(dark?'#141b24':'#edf2f7');
     const mobile=window.matchMedia('(max-width: 640px)').matches;
     const camera=new THREE.PerspectiveCamera(mobile ? 40 : 34,1,.1,60);
-    camera.position.set(mobile ? .35 : 0,mobile ? 3.15 : 3.25,mobile ? 7.8 : 10.8);camera.lookAt(mobile ? .5 : 0,2.0,0);
+    camera.position.set(mobile ? .35 : 0,mobile ? 3.15 : 3.25,mobile ? 7.1 : 10.8);camera.lookAt(mobile ? .5 : 0,2.0,0);
     const renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'high-performance'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
     node.appendChild(renderer.domElement);
-    const ambient=new THREE.HemisphereLight('#ffffff','#75869b',2.15);scene.add(ambient);
-    const key=new THREE.DirectionalLight('#fff4e9',3.4);key.position.set(-4,8,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-    const rim=new THREE.DirectionalLight('#a8d7ff',2.2);rim.position.set(4,5,-5);scene.add(rim);
-    const fill=new THREE.PointLight('#ffb6a1',35,12);fill.position.set(-3,3,4);scene.add(fill);
-    const parts=createScene(scene);
+    const ambient=new THREE.HemisphereLight(dark?'#9eacc0':'#ffffff',dark?'#222c39':'#75869b',dark?1.15:2.15);scene.add(ambient);
+    const key=new THREE.DirectionalLight(dark?'#d5deeb':'#fff4e9',dark?2.0:3.4);key.position.set(-4,8,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+    const rim=new THREE.DirectionalLight(dark?'#7694b8':'#a8d7ff',dark?1.7:2.2);rim.position.set(4,5,-5);scene.add(rim);
+    const fill=new THREE.PointLight(dark?'#c77c80':'#ffb6a1',dark?18:35,12);fill.position.set(-3,3,4);scene.add(fill);
+    const parts=createScene(scene,theme);
     const cameraPositions=[
       new THREE.Vector3(0,3.3,10.8),
       new THREE.Vector3(-3.9,3.7,7.3),
@@ -280,8 +281,8 @@ export default function AnimatedAnalystScene({progressRef}:Props) {
       camera.lookAt(camera.position.clone().add(currentLook.lerp(nextLook,.07).multiplyScalar(5)));
       parts.breathing.position.y=Math.sin(animTime*1.65)*.027;
       parts.breathing.scale.y=1+Math.sin(animTime*1.65)*.008;
-      parts.head.rotation.y=.24+Math.sin(animTime*.72)*.16 + Math.sin(animTime*.23)*.055;
-      parts.head.rotation.x=.055+Math.sin(animTime*.88)*.065;
+      parts.head.rotation.y=.34+Math.sin(animTime*.62)*.11 + Math.sin(animTime*.23)*.035;
+      parts.head.rotation.x=.045+Math.sin(animTime*.78)*.04;
       parts.eyeGroups.forEach((eye,i)=>{eye.rotation.y=.045+Math.sin(animTime*.7+i*.08)*.035;});
       parts.arms[0].rotation.z=Math.sin(animTime*7.8)*.035;
       parts.arms[1].rotation.z=Math.sin(animTime*8.6+1)*.04;
@@ -307,6 +308,6 @@ export default function AnimatedAnalystScene({progressRef}:Props) {
       scene.traverse(o=>{const m=o as THREE.Mesh;if(m.isMesh){m.geometry.dispose();const materials=Array.isArray(m.material)?m.material:[m.material];materials.forEach(v=>{const tex=(v as THREE.MeshStandardMaterial).map;if(tex)tex.dispose();v.dispose();});}});
       renderer.dispose();if(renderer.domElement.parentNode===node)node.removeChild(renderer.domElement);
     };
-  },[progressRef]);
+  },[progressRef,theme]);
   return <div className="ep-3d-stage" ref={host} aria-label="Animated 3D scene of a cybersecurity analyst working at her laptop"><div className="ep-3d-vignette"/><div className="ep-3d-caption">3D SOC ANALYST / LIVE CHARACTER SCENE</div></div>;
 }
