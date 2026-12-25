@@ -14,12 +14,14 @@
     "lenis": "^1.1.20",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "three": "^0.183.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.4",
     "@types/react": "^18.3.20",
     "@types/react-dom": "^18.3.6",
+    "@types/three": "^0.183.1",
     "@vitejs/plugin-react": "^4.4.1",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
