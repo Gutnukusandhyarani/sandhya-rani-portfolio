@@ -40,3 +40,22 @@ The heading and handwritten annotation fade as the camera moves. Scrolling upwar
 - Dependency: `three` and `@types/three`
 
 Validated locally with `npm run build` and desktop/mobile Edge renders using WebGL. The supplied master guide references an 8-second typing video, but no source video was available in the supplied assets; the scroll-scrubbed live 3D choreography is the implemented alternative. The character is an original generic illustration and is not represented as a verified portrait of Sandhya.
+## Adaptive appearance and daylight sync
+
+The portfolio now provides three manual/automatic appearance modes in the header:
+
+- **Auto** is the default. It calculates local sunrise and sunset from the visitor's device date and coordinates, then switches between the warm light and deep ink palettes.
+- **Light** forces the warm editorial palette.
+- **Dark** forces the ink/navy palette with a softer rose accent.
+
+The location button requests browser geolocation only after the visitor presses it. Coordinates stay in memory in that browser session; they are not transmitted to a server or written to local storage. If the visitor has already granted location permission, Auto can reuse the browser's permission. If location access is unavailable or declined, Auto falls back to the device's local clock (day: 06:30–18:30; night: 18:30–06:30). The clock is checked once per minute.
+
+The selected mode (Auto, Light, or Dark) is remembered in local storage on that device. Selecting Auto returns control to the daylight/time calculation. The visitor can always override it manually.
+
+The automatic transition is based on solar daylight, not live weather or an ambient-light sensor. This avoids sending location or environmental telemetry to a third-party service.
+
+Light palette: warm off-white surfaces, charcoal text, muted burgundy accent.
+Dark palette: deep ink/navy surfaces, soft ivory text, restrained rose accent.
+The 3D office and its lighting are recreated when the appearance changes so the character scene follows the same palette as the page.
+
+Mobile uses compact icon controls; the full Auto / Light / Dark labels are visible at desktop widths.
