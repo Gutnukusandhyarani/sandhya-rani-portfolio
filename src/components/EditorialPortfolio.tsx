@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network, MapPin, Phone, ExternalLink } from 'lucide-react';
 import { gsap } from '../lib/scroll';
 import { profile, projects, skillCategories, experience, certifications, education, languages } from '../data/portfolio';
