@@ -12,10 +12,10 @@ function ProjectArtwork({ index }: { index:number }) {
   return <div className="ep-art ep-art--sigma" aria-hidden="true"><div className="ep-sigma-orbit"/><div className="ep-sigma-cube"><Network size={54}/></div><div className="ep-sigma-ring"/></div>;
 }
 
-function HeroVisual({ src }: { src:string }) {
+function HeroVisual() {
   return <div className="ep-hero-visual">
-    {src ? <img className="ep-hero-photo" src={src} alt="Illustrative cybersecurity analyst workspace artwork" /> : <div className="ep-hero-photo-fallback"><Shield size={70}/><span>SECURITY OPERATIONS</span></div>}
-    <span className="ep-photo-caption">ILLUSTRATIVE PORTFOLIO ARTWORK</span>
+    <img className="ep-hero-photo" src="/hero-analyst.svg" alt="3D-inspired illustration of a cybersecurity analyst working at a laptop in a security operations workspace" />
+    <span className="ep-photo-caption">3D-INSPIRED ILLUSTRATION · CONCEPT ART</span>
   </div>;
 }
 
@@ -42,18 +42,18 @@ function Header() {
 }
 
 export default function EditorialPortfolio() {
-  const [heroSrc,setHeroSrc] = useState('');
   const hero = useRef<HTMLElement>(null);
   const heroText = useRef<HTMLDivElement>(null);
   const visual = useRef<HTMLDivElement>(null);
-  useEffect(()=>{fetch('/hero-image.webp.b64').then(r=>r.ok?r.text():'').then(v=>{if(v)setHeroSrc('data:image/webp;base64,'+v.trim());}).catch(()=>{});},[]);
   useEffect(()=>{
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce || !hero.current || !heroText.current || !visual.current) return;
     const ctx = gsap.context(()=>{
-      gsap.timeline({scrollTrigger:{trigger:hero.current,start:'top top',end:'+=95%',scrub:0.8,pin:true,anticipatePin:1}})
-        .to(heroText.current,{opacity:0,y:-38,ease:'none'},0)
-        .to(visual.current,{scale:1.12,xPercent:-2,yPercent:3,ease:'none'},0);
+      gsap.timeline({scrollTrigger:{trigger:hero.current,start:'top top',end:'+=125%',scrub:0.7,pin:true,anticipatePin:1}})
+        .to(heroText.current,{opacity:0,y:-54,scale:0.97,ease:'none'},0)
+        .to(visual.current,{scale:1.18,xPercent:-4,yPercent:2,ease:'none'},0)
+        .to('.ep-hero-photo',{scale:1.1,filter:'saturate(1.08) contrast(1.04)',ease:'none'},0)
+        .to('.ep-handnote',{opacity:0,y:-18,ease:'none'},0.08);
     },hero);
     return ()=>ctx.revert();
   },[]);
@@ -71,7 +71,7 @@ export default function EditorialPortfolio() {
           <a className="ep-scroll" href="#about"><span className="ep-scroll-icon"><ArrowDown size={15}/></span> SCROLL TO EXPLORE</a>
           <p className="ep-handnote">Evidence before<br/>assumptions.</p>
         </div>
-        <div className="ep-hero-art-wrap" ref={visual}><HeroVisual src={heroSrc}/></div>
+        <div className="ep-hero-art-wrap" ref={visual}><HeroVisual/></div>
         <div className="ep-hero-index">CYBERSECURITY &amp; SOC ANALYST <span>01 — 05</span></div>
       </section>
 
