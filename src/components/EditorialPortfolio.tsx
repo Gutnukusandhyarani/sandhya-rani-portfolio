@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Download, Shield, Activity, Fingerprint, Network } from 'lucide-react';
-import { gsap, ScrollTrigger } from '../lib/scroll';
+import { gsap } from '../lib/scroll';
 import { profile, projects, skillCategories } from '../data/portfolio';
 import './editorial.css';
 
