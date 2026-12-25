@@ -89,7 +89,7 @@ export default function EditorialPortfolio() {
         </section>
         <aside className="ep-overview-journey">
           <div className="ep-overview-heading"><p>MY JOURNEY <span/></p></div>
-          <ol>{experience.map((item,i)=><li key={item.company+item.role}><i/><b>{item.role}</b><small>{item.period}</small></li>)}</ol>
+          <ol>{experience.map((item)=><li key={item.company+item.role}><i/><b>{item.role}</b><small>{item.period}</small></li>)}</ol>
           <p className="ep-journey-note">Nearly 2 years of SOC experience</p>
         </aside>
       </section>
@@ -106,7 +106,7 @@ export default function EditorialPortfolio() {
 
       <section className="ep-experience" id="experience">
         <div className="ep-experience-intro"><p className="ep-section-no">04. <span/></p><h2>Professional<br/><em>experience.</em></h2><p className="ep-section-aside">Security operations, technical support and trust-and-safety experience, in résumé order.</p><p className="ep-availability-note">{profile.availability}</p></div>
-        <div className="ep-timeline">{experience.map((item)=><article key={item.company+item.role}><div className="ep-timeline-index">0{i+1}</div><div className="ep-timeline-main"><p className="ep-company">{item.company} <span>{item.tag}</span></p><h3>{item.role}</h3><p className="ep-period">{item.period}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></article>)}</div>
+        <div className="ep-timeline">{experience.map((item,i)=><article key={item.company+item.role}><div className="ep-timeline-index">0{i+1}</div><div className="ep-timeline-main"><p className="ep-company">{item.company} <span>{item.tag}</span></p><h3>{item.role}</h3><p className="ep-period">{item.period}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></article>)}</div>
       </section>
 
       <section className="ep-credentials">
