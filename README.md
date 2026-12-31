@@ -2,7 +2,14 @@
 
 React + TypeScript portfolio showcasing two connected defensive-security projects: SentinelOps and SigmaForge.
 
-**Live portfolio:** [Sandhya Rani Guntuku](https://sandhya-rani-portfolio.vercel.app/) · [Selected work](https://sandhya-rani-portfolio.vercel.app/#all-projects)
+
+## Professional experience
+
+- **LTIMINDTREE — SOC Analyst, Threat Detection & Reporting** | Jan 2025 – Dec 2026. Last working day: 31 Dec 2026. Monitored and investigated security alerts in a 24/7 global environment; performed SIEM triage across network, identity and cloud logs; escalated 500+ high-severity cases; supported incident response, log-source validation, vulnerability remediation coordination, audit evidence and Excel / Power BI risk reporting.
+- **LTIMINDTREE — Graduate Trainee, Technical Support** | Aug 2024 – Dec 2024. Handled approximately 93 client cases daily at approximately 97% SLA compliance and escalated approximately 20 complex issues monthly.
+- **Amazon — GO-AI Associate** | Oct 2023 – Jan 2024. Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines.
+
+The résumé’s SOC role ended on 31 December 2026; it is not listed as a current role from 1 January 2027 onward.
 
 ## Project dashboards
 

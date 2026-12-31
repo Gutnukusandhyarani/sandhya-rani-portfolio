@@ -14,7 +14,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/sandhya-rani-g-859b4a22b',
     github: 'https://github.com/Gutnukusandhyarani',
   },
-  resume: '/resume.pdf.b64',
+  resume: '/resume.pdf',
 };
 
 export type SkillCategory = { id: string; index: string; title: string; blurb: string; skills: string[] };
@@ -63,9 +63,21 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
-  { company:'LTIMINDTREE', role:'SOC Analyst – Threat Detection & Reporting', period:'Jan 2025 – Present', tag:'SOC EXPERIENCE', bullets:['Monitored and investigated security alerts in a 24/7 global environment; escalated 500+ high-severity cases with structured evidence, timelines and containment recommendations.','Performed SIEM triage across network, identity and cloud logs using KQL, IOC analysis and MITRE ATT&CK to differentiate genuine threats from false positives within SLAs.','Supported incident response, remediation coordination and incident documentation; maintained SOPs, runbooks, ServiceNow tickets and shift handovers.','Supported log-source onboarding, timestamp and parser validation, detection-rule and dashboard improvements with engineering teams.','Partnered with infrastructure, application and IT teams on vulnerability remediation tracking, fix validation, access reviews, security questionnaires and audit evidence.','Built Excel and Power BI reports to track incident trends, risk posture, remediation progress and overdue items for technical and leadership stakeholders.'] },
-  { company:'LTIMINDTREE', role:'Graduate Trainee – Technical Support', period:'Aug 2024 – Dec 2024', tag:'TECHNICAL SUPPORT', bullets:['Handled approximately 93 client cases daily with approximately 97% SLA compliance.','Escalated approximately 20 complex issues monthly, documented diagnostics and coordinated ServiceNow ticket closure and user updates.'] },
-  { company:'AMAZON', role:'GO-AI Associate', period:'Oct 2023 – Jan 2024', tag:'TRUST & SAFETY', bullets:['Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines, maintaining accuracy and consistency targets.'] },
+  { company:'LTIMINDTREE', role:'SOC Analyst – Threat Detection & Reporting', period:'Jan 2025 – Dec 2026', tag:'SOC EXPERIENCE', note:'Last working day: 31 Dec 2026', bullets:[
+    'Monitored and investigated security alerts in a 24/7 global environment; escalated 500+ high-severity cases with structured evidence, timelines and containment recommendations.',
+    'Performed SIEM triage across network, identity and cloud logs using KQL, IOC analysis and MITRE ATT&CK to differentiate genuine threats from false positives within SLAs.',
+    'Supported incident response, remediation coordination and incident documentation; maintained SOPs, runbooks, ServiceNow tickets and shift handovers.',
+    'Supported log-source onboarding, timestamp and parser validation, detection-rule and dashboard improvements with engineering teams.',
+    'Partnered with infrastructure, application and IT teams on vulnerability remediation tracking, fix validation, access reviews, security questionnaires and audit evidence.',
+    'Built Excel and Power BI reports to track incident trends, risk posture, remediation progress and overdue items for technical and leadership stakeholders.'
+  ] },
+  { company:'LTIMINDTREE', role:'Graduate Trainee – Technical Support', period:'Aug 2024 – Dec 2024', tag:'TECHNICAL SUPPORT', bullets:[
+    'Handled approximately 93 client cases daily with approximately 97% SLA compliance.',
+    'Escalated approximately 20 complex issues monthly, documented diagnostics and coordinated ServiceNow ticket closure and user updates.'
+  ] },
+  { company:'AMAZON', role:'GO-AI Associate', period:'Oct 2023 – Jan 2024', tag:'TRUST & SAFETY', bullets:[
+    'Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines, maintaining accuracy and consistency targets.'
+  ] },
 ];
 
 export const certifications = [
