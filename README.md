@@ -2,6 +2,10 @@
 
 React + TypeScript portfolio showcasing two connected defensive-security projects: SentinelOps and SigmaForge.
 
+**Live website:** [Portfolio](https://sandhya-rani-portfolio.vercel.app/) · [Résumé PDF](https://sandhya-rani-portfolio.vercel.app/resume.pdf) · [Selected work](https://sandhya-rani-portfolio.vercel.app/#all-projects)
+
+[![Scan to open the portfolio](https://raw.githubusercontent.com/Gutnukusandhyarani/sandhya-rani-portfolio/main/public/portfolio-qr.png)](https://sandhya-rani-portfolio.vercel.app/)
+
 
 ## Professional experience
 
