@@ -4,11 +4,11 @@ export const profile = {
   first: 'Sandhya',
   initial: 'S',
   headline: 'Cybersecurity & SOC Analyst | Threat Detection & Vulnerability Management',
-  summary: 'Cybersecurity and SOC Analyst with nearly 2 years of SOC experience in 24/7 monitoring, SIEM alert triage, log analysis, threat detection and escalation. Experienced in vulnerability remediation, risk reporting, audit evidence and technical support. Skilled in Microsoft Sentinel, Splunk, KQL, MITRE ATT&CK and ServiceNow.',
+  summary: 'Early-career cybersecurity professional with nearly two years in a SOC role and prior enterprise technical support experience. Experience in alert monitoring and triage, security event investigation, incident escalation, vulnerability remediation tracking, risk reporting and audit evidence. Familiar with SIEM workflows, MITRE ATT&CK and security assessment fundamentals.',
   email: 'guntukusandhyarani23@gmail.com',
   phone: '+91 93902 18465',
   location: 'Hyderabad, India',
-  availability: 'Available 1 January 2027 · Open to relocation and remote · 24/7 rotational shifts',
+  availability: 'Available for rotational shifts',
   timezone: 'Asia/Kolkata',
   links: {
     linkedin: 'https://www.linkedin.com/in/sandhya-rani-g-859b4a22b',
@@ -19,12 +19,11 @@ export const profile = {
 
 export type SkillCategory = { id: string; index: string; title: string; blurb: string; skills: string[] };
 export const skillCategories: SkillCategory[] = [
-  { id:'soc', index:'01', title:'SOC & incident response', blurb:'Alert handling, event correlation, incident prioritization and coordinated response.', skills:['Alert triage','True/false-positive analysis','Incident prioritization','Response coordination','L2/L3 escalation','Runbooks & SOPs','Shift handovers','SLA adherence'] },
-  { id:'siem', index:'02', title:'SIEM, log & identity analysis', blurb:'Security event investigation across identity, network and cloud log sources.', skills:['Microsoft Sentinel','Splunk','KQL','SPL','QRadar familiarity','ArcSight familiarity','LogRhythm familiarity','Syslog / WEF','Active Directory','Entra ID','MFA','AWS / Azure / GCP logs'] },
-  { id:'threat', index:'03', title:'Threat & network security', blurb:'Threat context, IOC enrichment, network fundamentals and basic malware triage.', skills:['MITRE ATT&CK','IOC enrichment','Threat intelligence','UEBA concepts','TCP/IP','DNS','HTTP / HTTPS','Firewalls','IDS / IPS','Wireshark','PCAP analysis','Basic malware triage'] },
-  { id:'vuln', index:'04', title:'Vulnerability management', blurb:'Risk-based vulnerability review, remediation tracking and fix validation.', skills:['CVE','CVSS','EPSS','CWE','OWASP Top 10','Risk prioritization','Advisory review','Tenable','Nmap familiarity','Burp Suite familiarity','Remediation tracking','Fix validation'] },
-  { id:'grc', index:'05', title:'GRC & audit support', blurb:'Control evidence, risk assessment support and security assurance activities.', skills:['Risk assessments','Control testing','Security questionnaires','Risk exceptions','Audit evidence','ISO 27001 familiarity','SOC 2 familiarity','NIST CSF','NIST SP 800-53','CIS Controls','GDPR / DPDPA awareness'] },
-  { id:'automation', index:'06', title:'Automation & reporting', blurb:'Practical security scripting, rule validation, operational reporting and documentation.', skills:['Python','YAML','Sigma / YARA validation','PowerShell familiarity','ServiceNow','Excel','Power BI dashboards','Technical documentation'] },
+  { id:'soc', index:'01', title:'SOC & incident response', blurb:'Monitoring, triage, investigation, escalation and SLA-based case handling.', skills:['SIEM monitoring','Alert triage','Log correlation','IOC analysis','Incident prioritisation','Incident escalation','SOPs','Shift handovers','SLA tracking'] },
+  { id:'siem', index:'02', title:'SIEM & security tools', blurb:'SIEM workflows and security-tool fundamentals across network, identity and cloud sources.', skills:['Microsoft Sentinel','Splunk','KQL','SPL','ServiceNow','Wazuh fundamentals','ELK fundamentals','QRadar fundamentals','EDR / XDR fundamentals','Network log analysis','Identity log analysis','Cloud log analysis'] },
+  { id:'network', index:'03', title:'Network & identity', blurb:'Network security, endpoint context and identity access fundamentals.', skills:['TCP/IP','DNS','HTTP / HTTPS','Firewalls','IDS / IPS','Wireshark','Active Directory','Entra ID','MFA','Linux basics'] },
+  { id:'vuln', index:'04', title:'Vulnerability & GRC', blurb:'Vulnerability prioritisation, remediation tracking, assessment coordination and audit evidence.', skills:['CVE','CVSS','CWE','EPSS','OWASP Top 10','Nmap familiarity','Burp Suite familiarity','Tenable familiarity','Remediation tracking','Vendor assessments','Risk registers','Access reviews','Audit evidence','ISO 27001 familiarity','NIST CSF familiarity','SOC 2 familiarity'] },
+  { id:'reporting', index:'05', title:'Reporting & security projects', blurb:'Operational reporting, documentation and foundational security automation.', skills:['Excel','Power BI','Technical documentation','Python fundamentals','Bash fundamentals','Python security projects','YAML security projects'] },
 ];
 
 export type Metric = { value: string; label: string };
@@ -63,19 +62,18 @@ export const projects: Project[] = [
 ];
 
 export const experience = [
-  { company:'LTIMINDTREE', role:'SOC Analyst – Threat Detection & Reporting', period:'Jan 2025 – Dec 2026', tag:'SOC EXPERIENCE', note:'Last working day: 31 Dec 2026', bullets:[
-    'Monitored and investigated security alerts in a 24/7 global environment; escalated 500+ high-severity cases with structured evidence, timelines and containment recommendations.',
-    'Performed SIEM triage across network, identity and cloud logs using KQL, IOC analysis and MITRE ATT&CK to differentiate genuine threats from false positives within SLAs.',
-    'Supported incident response, remediation coordination and incident documentation; maintained SOPs, runbooks, ServiceNow tickets and shift handovers.',
-    'Supported log-source onboarding, timestamp and parser validation, detection-rule and dashboard improvements with engineering teams.',
-    'Partnered with infrastructure, application and IT teams on vulnerability remediation tracking, fix validation, access reviews, security questionnaires and audit evidence.',
-    'Built Excel and Power BI reports to track incident trends, risk posture, remediation progress and overdue items for technical and leadership stakeholders.'
+  { company:'LTIMINDTREE', role:'SOC Analyst - Threat Detection & Reporting', period:'Jan 2025 - Present', tag:'SOC EXPERIENCE', bullets:[
+    'Triaged an average of 20 security alerts per shift across SIEM workflows, prioritising by severity, affected assets and potential business impact.',
+    'Investigated approximately 15 security incidents per month, reviewing authentication activity, malware alerts and network anomalies using log correlation and contextual evidence.',
+    'Escalated approximately 5 incidents per month with investigation notes, supporting evidence, timelines and response recommendations; followed established runbooks and procedures.',
+    'Maintained 95% SLA compliance for assigned cases; documented ticket updates and supported shift handovers, IOC review and MITRE ATT&CK mapping.',
+    'Supported monitoring coverage by reviewing recurring alerts, log-source issues and potential false positives for escalation to security engineers.',
+    'Coordinated vulnerability remediation tracking, fix validation, access reviews, security questionnaires, vendor assessments and audit evidence with technical teams; maintained risk registers and Excel/Power BI reports.'
   ] },
-  { company:'LTIMINDTREE', role:'Graduate Trainee – Technical Support', period:'Aug 2024 – Dec 2024', tag:'TECHNICAL SUPPORT', bullets:[
-    'Handled approximately 93 client cases daily with approximately 97% SLA compliance.',
-    'Escalated approximately 20 complex issues monthly, documented diagnostics and coordinated ServiceNow ticket closure and user updates.'
+  { company:'LTIMINDTREE', role:'Graduate Trainee - Technical Support', period:'Aug 2024 - Dec 2024', tag:'TECHNICAL SUPPORT', bullets:[
+    'Resolved approximately 93 technical support tickets per day with approximately 97% SLA compliance; escalated approximately 20 complex issues monthly, documented diagnostics and coordinated ServiceNow ticket closure and user updates.'
   ] },
-  { company:'AMAZON', role:'GO-AI Associate', period:'Oct 2023 – Jan 2024', tag:'TRUST & SAFETY', bullets:[
+  { company:'AMAZON', role:'GO-AI Associate', period:'Oct 2023 - Jan 2024', tag:'TRUST & SAFETY', bullets:[
     'Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines, maintaining accuracy and consistency targets.'
   ] },
 ];
