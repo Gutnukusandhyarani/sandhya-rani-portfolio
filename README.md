@@ -9,11 +9,25 @@ React + TypeScript portfolio showcasing two connected defensive-security project
 
 ## Professional experience
 
-- **LTIMINDTREE — SOC Analyst, Threat Detection & Reporting** | Jan 2025 – Dec 2026. Last working day: 31 Dec 2026. Monitored and investigated security alerts in a 24/7 global environment; performed SIEM triage across network, identity and cloud logs; escalated 500+ high-severity cases; supported incident response, log-source validation, vulnerability remediation coordination, audit evidence and Excel / Power BI risk reporting.
-- **LTIMINDTREE — Graduate Trainee, Technical Support** | Aug 2024 – Dec 2024. Handled approximately 93 client cases daily at approximately 97% SLA compliance and escalated approximately 20 complex issues monthly.
-- **Amazon — GO-AI Associate** | Oct 2023 – Jan 2024. Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines.
+### LTIMINDTREE — SOC Analyst, Threat Detection & Reporting
+**Jan 2025 – Present**
 
-The résumé’s SOC role ended on 31 December 2026; it is not listed as a current role from 1 January 2027 onward.
+- Triaged an average of 20 security alerts per shift across SIEM workflows, prioritising by severity, affected assets and potential business impact.
+- Investigated approximately 15 security incidents monthly across authentication activity, malware alerts and network anomalies using log correlation and contextual evidence.
+- Escalated approximately 5 incidents monthly with investigation notes, evidence, timelines and response recommendations.
+- Maintained 95% SLA compliance for assigned cases; documented ticket updates and supported shift handovers, IOC review and MITRE ATT&CK mapping.
+- Reviewed recurring alerts, log-source issues and potential false positives for escalation to security engineers.
+- Coordinated vulnerability remediation tracking, fix validation, access reviews, security questionnaires, vendor assessments and audit evidence; maintained risk registers and Excel/Power BI reports.
+
+### LTIMINDTREE — Graduate Trainee, Technical Support
+**Aug 2024 – Dec 2024**
+
+Resolved approximately 93 technical support tickets per day with approximately 97% SLA compliance; escalated approximately 20 complex issues monthly, documented diagnostics and coordinated ServiceNow ticket closure and user updates.
+
+### Amazon — GO-AI Associate
+**Oct 2023 – Jan 2024**
+
+Reviewed AI-generated content against Trust & Safety, data-handling and confidentiality guidelines, maintaining accuracy and consistency targets.
 
 ## Project dashboards
 
